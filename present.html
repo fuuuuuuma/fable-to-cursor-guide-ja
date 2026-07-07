@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎁 プレゼントキット — Fableは終わった、今すぐCursorを使え</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#D9774F; --brand-deep:#C15640; --brand-soft:rgba(217,119,79,.12);
+    --accent:#D9774F; --accent-deep:#B24E33;
+    --bg:#F1ECE3; --paper:#FBF8F2; --ink:#2A2620; --ink-mid:#6E6557; --line:#E4D9C7;
+    --head:'M PLUS Rounded 1c';
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif;line-height:1.75;}
+  .doc{max-width:900px;margin:0 auto;background:var(--paper);box-shadow:0 0 40px rgba(0,0,0,.06);}
+  .hero{background:linear-gradient(135deg,#fff 0%,var(--brand-soft) 100%);padding:44px 52px 34px;border-bottom:3px solid var(--brand);position:relative;}
+  .hero::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--brand),var(--accent));}
+  .chan{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .chan img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.14);}
+  .chan b{font-family:var(--head);font-weight:900;font-size:15px;color:var(--brand-deep);line-height:1.2;}
+  .chan b small{display:block;font-size:10px;color:var(--ink-mid);font-weight:500;}
+  h1{font-family:var(--head);font-weight:900;font-size:30px;color:var(--ink);line-height:1.3;}
+  .hero p{font-size:15px;color:var(--ink-mid);margin-top:10px;}
+  section{padding:34px 52px;border-bottom:1px solid var(--line);}
+  h2{font-family:var(--head);font-weight:900;font-size:22px;color:var(--brand-deep);margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  h2 .badge{background:var(--accent);color:var(--ink);font-size:13px;border-radius:999px;padding:3px 12px;font-weight:900;}
+  section > p{font-size:14.5px;color:var(--ink-mid);margin-bottom:14px;}
+  ul.pts{list-style:none;margin:10px 0 14px;}
+  ul.pts li{font-size:14px;color:var(--ink);padding:4px 0 4px 24px;position:relative;}
+  ul.pts li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+  pre.prompt{background:var(--ink);color:#ECECEA;border-radius:12px;padding:16px 18px;white-space:pre-wrap;word-break:break-word;
+    font-size:12.5px;line-height:1.65;max-height:340px;overflow-y:auto;font-family:ui-monospace,Menlo,monospace;}
+  .btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);border:2px solid var(--brand-deep);
+    color:var(--ink);border-radius:999px;padding:9px 20px;font-family:var(--head);font-weight:900;font-size:14px;cursor:pointer;text-decoration:none;}
+  .btn.ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--brand-deep);}
+  .btn:hover{filter:brightness(.97);}
+  .refbox{background:#fff;border:2px dashed var(--brand);border-radius:12px;padding:16px 18px;font-family:ui-monospace,Menlo,monospace;
+    font-size:14px;color:var(--ink);word-break:break-all;}
+  .note{background:var(--brand-soft);border:1.5px solid var(--brand);border-radius:12px;padding:16px 20px;font-size:14px;color:var(--ink);}
+  .note b{color:var(--brand-deep);}
+  ol.recv{margin:8px 0 0 22px;font-size:14.5px;color:var(--ink);}
+  ol.recv li{margin-bottom:6px;}
+  .foot{padding:24px 52px 40px;font-size:12.5px;color:var(--ink-mid);text-align:center;}
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="hero">
+    <div class="chan"><img src="data:image/jpeg;base64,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" alt="ClaudeCodeチャンネル"><b>ClaudeCodeチャンネル<small>Claude Code を学ぶ</small></b></div>
+    <h1>🎁 プレゼントキット<br>Fableは終わった、今すぐCursorを使え</h1>
+    <p>Cursorへの乗り換えをスムーズにする4点セット。すべて下のボタンからコピー、またはダウンロードできます（GitHubの kit/ フォルダからも受け取れます）。</p>
+  </div>
+
+  <section id="kit0">
+    <h2><span class="badge">1</span> Cursor招待コード</h2>
+    <p>下の招待リンクからCursorに登録できます。登録後、Ultra（$200/月）に入ると $400 のAPI枠が自動でつきます。</p>
+    <div class="refbox" id="p0">https://cursor.com/referral?code=3NTLANHAW3F5</div>
+    <div class="btns">
+      <a class="btn" href="https://cursor.com/referral?code=3NTLANHAW3F5" target="_blank" rel="noopener">🚀 Cursorを開く（招待リンク）</a>
+      <button class="btn ghost" onclick="copyPrompt('p0', this)">📋 リンクをコピー</button>
+    </div>
+  </section>
+
+  <section id="kit1">
+    <h2><span class="badge">2</span> Cursor Skills集30選</h2>
+    <p>`.cursor/rules` やチャットにそのまま入れて使える30個の型。コード規約・テスト・セキュリティ・スコープ制御・初心者向け解説まで。</p>
+    <ul class="pts"><li>ファイルに保存するタイプと、チャットに貼るだけのタイプの2種</li><li>いま困っている項目から1〜2個ずつ導入するのがおすすめ</li></ul>
+    <pre class="prompt" id="p1">Cursor Skills集30選
+
+これはCursorの「.cursor/rules」や「Skill」、チャット指示としてそのままコピペで使える30個の型集です。各項目は「こんな時に使うか」と「コピペする本文」の2点セット。.cursor/rules/*.mdc に置くタイプはファイルに保存、チャットに貼るだけのタイプはそのまま貼り付けて使ってください。難しい設定は不要で、コピーして貼るだけで動きます。
+
+
+【コードスタイル統一】
+
+1. インデント・命名の一貫性ルール
+こんな時に使う: プロジェクト内でコードの書き方がバラバラになってきた時に。
+コピペ内容:
+このプロジェクトの既存コードのインデント幅・クォート（シングル/ダブル）・セミコロンの有無・改行スタイルを確認し、新しく書くコードは必ずそれに合わせてください。既存ファイルに複数のスタイルが混在している場合は、編集対象ファイル内で最も出現頻度の高いスタイルを採用してください。新しいスタイルを勝手に導入しないでください。
+
+2. 1関数1責務ルール
+こんな時に使う: 関数がどんどん長く・複雑になっていくのを防ぎたい時に。
+コピペ内容:
+新しく関数を書く、または既存関数に処理を追加するとき、関数の行数が40行を超える場合は分割案を先に提示し、私の承認を待ってから実装してください。分割は「入力の検証」「本処理」「出力の整形」のように役割単位で行い、分割後の関数名は処理内容が一目でわかる名前にしてください。
+
+3. マジックナンバー禁止ルール
+こんな時に使う: コード中に謎の数値がそのまま埋め込まれているのを防ぎたい時に。
+コピペ内容:
+コード中に説明のない数値リテラル（0や1、-1以外）を書くときは、必ず意味のある名前の定数として定義し直してください。例えば setTimeout(fn, 3000) ではなく、RETRY_DELAY_MS = 3000 のように定義してから使ってください。既存コードに埋め込み数値を見つけた場合も、今回の編集範囲内であれば定数化を提案してください。
+
+【テスト自動生成・TDD】
+
+4. テスト先行（TDD）ルール
+こんな時に使う: 新機能を追加する前に必ずテストから書かせたい時に。
+コピペ内容:
+新しい関数やコンポーネントを実装する前に、まず期待する入出力を示すテストコードを書いて提示してください。テストがまだ通らないことを確認してから実装に着手し、実装後は実際にテストコマンドを実行して結果（成功/失敗の行数）を報告してください。テストを書かずに実装を始めないでください。
+
+5. エッジケース網羅チェックリスト
+こんな時に使う: テストが正常系しかカバーしていない時に。
+コピペ内容:
+この関数のテストを書くとき、正常系に加えて以下を必ず含めてください。空配列/空文字列/null・undefined、境界値（0、最大値、最小値）、想定外の型が渡された場合、非同期処理のタイムアウトやエラー。網羅できていないケースがあれば一覧で示してから追加してください。
+
+6. 既存テストを壊さない確認ルール
+こんな時に使う: 修正のたびに他のテストが壊れていないか不安な時に。
+コピペ内容:
+コードを変更したら、その変更に関係するテストファイルだけでなく、プロジェクト全体のテストコマンドを実行してください。失敗したテストがあれば、その内容を省略せずすべて報告し、あなたの変更が原因かどうかを明示してから対応方針を聞いてください。テスト結果を確認せずに「完了しました」と言わないでください。
+
+【gitコミットメッセージ規約】
+
+7. コミットメッセージ生成ルール（Conventional Commits）
+こんな時に使う: コミットメッセージを毎回一から考えるのが面倒な時に。
+コピペ内容:
+コミットメッセージを作成するときは、feat/fix/refactor/docs/test/chore のいずれかのプレフィックスを付け、1行目は50文字以内で変更の「何を」を書いてください。本文が必要な場合は空行を挟み、「なぜ変更したか」を2〜3行で書いてください。「更新」「修正」だけのような曖昧な表現は禁止です。
+
+8. 差分レビューしてからコミットさせる
+こんな時に使う: コミット前に変更内容を必ず見直させたい時に。
+コピペ内容:
+コミットを作成する前に、まずステージ済みの差分内容を要約して私に提示してください。意図しない変更（デバッグ用のconsole.log、コメントアウトの残骸、無関係なファイル）が含まれていないか確認し、含まれていた場合は先に除外を提案してください。私が確認するまでコミットを実行しないでください。
+
+【セキュリティレビュー】
+
+9. 秘密情報コミット防止ルール
+こんな時に使う: APIキーやパスワードを誤ってコミットしないようにしたい時に。
+コピペ内容:
+コードを書くとき、APIキー・トークン・パスワード・DB接続文字列を直接コード中に書かないでください。必ず環境変数（process.env等）から読み込む形にし、.env系のファイル名が.gitignoreに含まれているか確認してください。含まれていなければ追加を提案してください。
+
+10. 入力値サニタイズ確認ルール
+こんな時に使う: ユーザー入力をそのまま使う危険なコードを防ぎたい時に。
+コピペ内容:
+外部から受け取った入力（フォーム、URLパラメータ、APIリクエストボディ）を、SQLクエリ・HTML出力・シェルコマンドにそのまま組み込むコードを書かないでください。必ずエスケープ処理・パラメータ化クエリ・許可リスト方式のいずれかを使い、どの対策を選んだか変更サマリに書いてください。
+
+【パフォーマンス最適化】
+
+11. 不要な再レンダリング検出ルール（React）
+こんな時に使う: Reactコンポーネントが重くなってきた時に。
+コピペ内容:
+このコンポーネントを編集するとき、レンダリングのたびに新しく生成される関数・オブジェクト・配列をpropsやuseEffectの依存配列にそのまま渡していないか確認してください。該当箇所があればuseMemo/useCallbackで安定化するか、なぜ不要かを説明してください。パフォーマンスに影響しない箇所まで過剰に最適化しないでください。
+
+【リファクタリング安全策】
+
+12. 小さく分割してリファクタリングするルール
+こんな時に使う: 大きな書き換えを一気にやって壊すのを防ぎたい時に。
+コピペ内容:
+リファクタリングを行うときは、一度に全体を書き換えず、意味のある単位（1関数、1ファイルなど）ごとに分割して進めてください。各ステップの後に「何を変えたか」を報告し、テストが通ることを確認してから次のステップに進んでください。途中で仕様の解釈が分かれる箇所があれば、進める前に確認してください。
+
+13. 挙動変更なしリファクタリングの宣言ルール
+こんな時に使う: リファクタリングのつもりが仕様まで変わっていた事故を防ぎたい時に。
+コピペ内容:
+「リファクタリングして」と言われた場合、外部から見た挙動（戻り値・エラー内容・APIレスポンス形式）は一切変更しないでください。挙動を変えた方が良いと思う箇所を見つけた場合は、リファクタリングとは別に提案としてリストアップし、実装はしないでください。
+
+【ドキュメント自動化】
+
+14. 関数コメント自動生成ルール
+こんな時に使う: 関数にコメントが全然書かれていない時に。
+コピペ内容:
+新しく書く公開関数（exportされる関数）には、引数・戻り値・想定する例外を簡潔に説明するコメントを付けてください。「何をするか」だけでなく「なぜその実装にしたか」が非自明な場合はその理由も1行加えてください。自明な処理には過剰にコメントを付けないでください。
+
+【TypeScript/Reactベストプラクティス】
+
+15. any禁止・型定義優先ルール
+こんな時に使う: TypeScriptでanyを乱用させたくない時に。
+コピペ内容:
+TypeScriptコードでany型を使わないでください。型が複雑で決めきれない場合は、unknown型にしたうえで使用箇所で型ガードを書くか、一時的にanyを使う場合は理由をコメントで明記し、TODOとして報告してください。既存の型定義があるならそれを再利用し、重複した型を新規作成しないでください。
+
+16. propsの受け渡しは明示的にするルール（React）
+こんな時に使う: propsの型が曖昧でバグの温床になっている時に。
+コピペ内容:
+Reactコンポーネントのpropsは必ずinterfaceまたはtypeで明示的に定義してください。オプショナルなpropsにはデフォルト値を設定し、children を受け取る場合は React.ReactNode 型を使ってください。propsの型定義を省略したりinlineの{ [key: string]: any }のような形にしないでください。
+
+【API設計】
+
+17. RESTエンドポイント命名・ステータスコード規約
+こんな時に使う: APIのエンドポイント名やステータスコードがバラバラな時に。
+コピペ内容:
+新しいAPIエンドポイントを設計するときは、URLは複数形の名詞＋動詞なし（例: /users/:id）にし、作成は201、成功は200、リソースが存在しない場合は404、バリデーションエラーは400、認証エラーは401を返してください。エラーレスポンスは { error: { code, message } } の形式に統一してください。既存のエンドポイントと形式が異なる場合はそちらに合わせてください。
+
+【エラーハンドリング】
+
+18. エラーを握りつぶさないルール
+こんな時に使う: try-catchで何もせず飲み込むコードを防ぎたい時に。
+コピペ内容:
+try-catchでエラーを捕捉するとき、catchブロックを空にしたり console.log だけで済ませたりしないでください。必ずログに具体的なエラー内容を残し、呼び出し元に伝播させるべきか・デフォルト値で継続すべきかを判断して実装し、その判断理由をコメントで添えてください。
+
+【アクセシビリティ】
+
+19. 最低限のa11yチェックルール
+こんな時に使う: フォームやボタンを作るたびにアクセシビリティを確認させたい時に。
+コピペ内容:
+HTML/JSXでボタンやリンク、画像、フォーム入力を書くとき、以下を必ず満たしてください。画像には意味のあるalt属性（装飾目的ならalt=""）、フォーム入力にはlabelとの関連付け、クリック可能な要素は button または適切なrole、色だけで意味を伝える表現をしない。満たせない理由がある場合はコメントで明記してください。
+
+【命名規則】
+
+20. 意図が伝わる変数名ルール
+こんな時に使う: data、tmp、resultのような曖昧な変数名を防ぎたい時に。
+コピペ内容:
+変数名・関数名は、data、tmp、result、item、value のような汎用的すぎる名前を避け、中身が何かが名前だけで分かるようにしてください（例: data ではなく userProfileList）。真偽値は is/has/should から始め、関数名は動詞から始めてください。既存コードの命名規則と矛盾する場合は既存に合わせてください。
+
+【PRレビュー観点】
+
+21. PRセルフレビューチェックリスト
+こんな時に使う: PRを出す前に自分でひと通り確認させたい時に。
+コピペ内容:
+PRを作成する前に、変更差分全体を見直して次を確認してください。デバッグ用コード（console.log、コメントアウト）が残っていないか、無関係なファイルの変更が混ざっていないか、既存のテストが通るか、変更の意図がコミットメッセージとPR説明から読み取れるか。問題があれば先に修正してから作成してください。
+
+【デバッグ手順（仮説→検証）】
+
+22. 仮説検証型デバッグルール
+こんな時に使う: いきなり修正を始めて的外れな変更を繰り返すのを防ぎたい時に。
+コピペ内容:
+バグを調査するときは、いきなりコードを直さないでください。まず「何が起きているか（事実）」と「なぜそれが起きていると考えるか（仮説）」を分けて提示し、仮説を確かめるための最小の確認方法（ログ追加、再現手順、該当箇所の出力確認）を先に実行してください。仮説が裏付けられてから修正案を出し、修正後は同じ再現手順で直ったことを確認してから完了と報告してください。
+
+【DBマイグレーション安全策】
+
+23. マイグレーション後方互換ルール
+こんな時に使う: DBスキーマ変更で既存データや稼働中コードを壊したくない時に。
+コピペ内容:
+DBマイグレーションを書くとき、カラムの削除や型変更、NOT NULL制約の追加は既存データを壊す可能性があるため、先にリスクを指摘してください。可能な限り「新しいカラムを追加してから段階的に移行し、最後に古いカラムを消す」という2段階の手順を提案し、ロールバック方法も併記してください。
+
+【環境変数・秘密情報の扱い】
+
+24. .env雛形同期ルール
+こんな時に使う: .envに新しい変数を足したのに雛形ファイルを更新し忘れる時に。
+コピペ内容:
+コード中で新しい環境変数を参照するようにしたら、.env.example（または相当する雛形ファイル）にも同じキー名をダミー値付きで追加してください。実際の値や本物のシークレットは絶対に雛形ファイルに書かないでください。
+
+【依存関係の更新】
+
+25. 依存パッケージ更新は影響範囲を先に説明させる
+こんな時に使う: ライブラリのバージョンを上げる前に何が変わるか把握したい時に。
+コピペ内容:
+依存パッケージをアップデートする前に、メジャーバージョンが上がる場合は破壊的変更が含まれる可能性がある旨を先に伝えてください。アップデート後はプロジェクトのビルドとテストを実行し、失敗した場合はどのパッケージの変更が原因と考えられるかを添えて報告してください。
+
+【ログ設計】
+
+26. 構造化ログ・機微情報マスキングルール
+こんな時に使う: ログにパスワードやトークンがそのまま出力されるのを防ぎたい時に。
+コピペ内容:
+ログを出力するコードを書くときは、文字列の連結ではなくキーと値が分かる構造化された形（例: { event: "login_failed", userId }）で出力してください。パスワード・トークン・カード番号・個人を特定できる情報はログに含めず、含める必要がある場合は一部を***でマスキングしてください。
+
+【「勝手にスコープを広げない」制御】
+
+27. スコープ厳守ルール
+こんな時に使う: 頼んだ範囲を超えてあちこち書き換えられるのを防ぎたい時に。
+コピペ内容:
+指示した範囲（指定したファイル・関数・行）以外のコードは変更しないでください。作業中に隣接コードの改善点や不具合に気づいた場合でも、その場で直さず、対応完了後に「気づいた点」として別途リストで報告してください。指示にない新しい機能やライブラリを勝手に追加しないでください。
+
+【説明を初心者向けにさせる】
+
+28. 非エンジニア向け解説ルール
+こんな時に使う: コードの中身が分からない人にも変更内容を説明してほしい時に。
+コピペ内容:
+作業の説明をするときは、専門用語（API、キャッシュ、デプロイ等）を使う場合は必ずその場で日常語に言い換えてください。「何が変わって、利用者にとって何が良くなるか」を最初の2〜3行で説明し、技術的な詳細はその後に「詳しく知りたい場合」として分けて書いてください。
+
+【既存コードの規約に合わせる】
+
+29. 新規ファイルは既存の型に合わせて作るルール
+こんな時に使う: 新しいファイルだけ浮いた書き方になるのを防ぎたい時に。
+コピペ内容:
+新しいファイルを作成するときは、必ず同じディレクトリ内の既存ファイルを1つ確認し、ファイル構成（importの順序、exportの仕方、コメントの書き方）を踏襲してください。プロジェクト内に似た機能を持つファイルがすでにある場合は、その構造を参考にし、独自のパターンを新たに持ち込まないでください。
+
+【変更サマリを出させる】
+
+30. 完了報告フォーマット固定ルール
+こんな時に使う: 作業完了時の報告が毎回バラバラで何を確認すればいいか分かりにくい時に。
+コピペ内容:
+作業が完了したら、必ず次の3項目で報告してください。1.変えた箇所（ファイル名と変更内容を簡潔に）、2.触っていない箇所（関連するが今回意図的に触らなかった部分）、3.確認してほしい箇所（動作確認や判断が必要な点）。この形式を省略せず、実装が完了するたびに毎回付けてください。</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p1', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p1','cursor-skills-30.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section id="kit2">
+    <h2><span class="badge">3</span> 職種別プロンプト50選</h2>
+    <p>役割別に、貼るだけで動く実用プロンプト50個。フロント・バック・データ・QA・PM・マーケ・初心者まで。</p>
+    <ul class="pts"><li>自分の役割の章から、状況に近いものを選んで貼るだけ</li><li>【 】のプレースホルダを具体的に埋めるほど精度が上がる</li></ul>
+    <pre class="prompt" id="p2">Cursorで使える職種別プロンプト50選
+
+これはCursorのチャット（Ask/Agentモード）にそのまま貼って使えるプロンプト集です。職種・役割ごとに実務でよくある場面を50個そろえました。【】の部分だけ自分の状況に書き換えてコピペしてください。プレースホルダを埋めるほど、Cursor側の出力精度が上がります。
+
+【フロントエンド開発】
+
+1. 新規コンポーネント作成
+【React/Vue等】と【TypeScript有無】を教えるので、【コンポーネント名・機能】を実装して。props/state設計案を先に1〜2行で示してから実装し、既存の【デザインシステム名やUIライブラリ】の命名・スタイル規約に合わせて。テストは書かず実装のみでOK。
+
+2. レスポンシブ対応の追加
+【対象ファイルパス】のレイアウトをモバイル幅（375px想定）でも崩れないように直して。ブレークポイントは【使用中のCSS基準、例: Tailwindのsm/md/lg】に合わせ、既存のクラス構成は極力残したまま最小差分で修正して。
+
+3. フォームバリデーション実装
+【フォーム名】に、【必須項目・形式（メール/電話番号等）】のバリデーションを追加して。エラーメッセージは日本語でフィールド直下に表示し、送信ボタンは全項目バリデーション通過まで無効化する仕様にして。
+
+4. 状態管理のリファクタ
+【対象コンポーネント/ファイル】でpropsのバケツリレーが深くなっている。Context APIか【状態管理ライブラリ名】を使って解消したい。まず現状の依存関係を図解程度に整理して見せてから、影響範囲が小さい単位で段階的にリファクタして。
+
+5. パフォーマンス改善
+【ページ/コンポーネント名】の初期表示が遅い。再レンダリング回数と不要な計算を洗い出し、メモ化・遅延読み込み・バンドルサイズのどこがボトルネックか特定した上で、優先度順に改善案を3つまで出して。1つ目だけ実装してみて。
+
+6. アクセシビリティ監査
+【対象ページのファイルパス】をWCAG AAレベルの基準でチェックして。キーボード操作・aria属性・コントラスト比・alt属性の不備を一覧化し、修正が簡単なものから順に直して。デザインの見た目は変えないこと。
+
+【バックエンド開発】
+
+7. 既存APIにレート制限を追加
+【APIエンドポイントのパス】に、IPアドレス単位で【回数】回/分のレート制限を追加して。使用ライブラリは【既存の依存関係があれば指定、なければ提案して】、制限超過時は429とJSON形式のエラーメッセージを返す仕様にして。
+
+8. DBスキーマ変更とマイグレーション
+【テーブル名】に【追加したいカラムと型】を追加したい。既存データを壊さないマイグレーションファイルを作成し、ロールバック用のdownも書いて。影響を受けそうな既存クエリ・モデル定義があれば洗い出して教えて。
+
+9. 認証フローの実装
+【JWT/セッション等】方式で、【ログイン/リフレッシュトークン等】のエンドポイントを実装して。トークンの有効期限は【時間】、パスワードは【bcrypt等】でハッシュ化し、既存の【ORM/DBクライアント名】の書き方に合わせて。
+
+10. バッチ処理の設計
+【処理内容、例: 毎日深夜に古いデータを集計】するバッチを作りたい。冪等性を担保する設計にし、失敗時にリトライできる仕組みも入れて。実行時間が長くなる場合の分割方針も一緒に提案して。
+
+11. 外部API連携の追加
+【外部サービス名】のAPIと連携する処理を【対象ディレクトリ】に実装して。タイムアウトとリトライ（最大【回数】回、指数バックオフ）を入れ、レスポンスの型定義も作成して。APIキーは環境変数から読み込む前提で。
+
+12. N+1クエリの解消
+【対象のコントローラ/サービス名】でN+1クエリが疑われる。実際に発生している箇所を特定し、eager loadingかバッチ取得に書き換えて。修正前後でクエリ発行回数がどう変わるか説明して。
+
+【フルスタック】
+
+13. 機能の一気通貫実装
+【機能名、例: お気に入り登録機能】をDBスキーマ→API→フロント表示まで一気通貫で実装して。まずデータモデルとAPI仕様（エンドポイント・リクエスト/レスポンス形式）を先に提示し、私が確認してから実装に進んで。
+
+14. 環境構築の自動化
+このリポジトリを初めて触る人が【言語/フレームワーク名】の環境構築でつまずかないよう、READMEのセットアップ手順を実際にコマンドを1つずつ検証しながら書き直して。うまくいかない手順があれば併せて修正して。
+
+15. E2Eで動く導線の追加
+【ユーザーの操作フロー、例: 会員登録→メール認証→ログイン】が一連で通るように、フロント・バック両方の不足箇所を洗い出して。まず不足リストを箇条書きで見せてから着手して。
+
+16. 多言語対応（i18n）導入
+【対象範囲、例: 全画面/特定ページ】に日本語・英語の切り替えができるi18nを導入して。既存のハードコードされた文言を洗い出してキー化し、翻訳ファイルの構成案を先に見せて。
+
+【データ分析・SQL】
+
+17. 複雑な集計クエリの作成
+【テーブル構成の概要】から、【集計したい内容、例: 月次のアクティブユーザー数を前月比つきで】出すSQLを書いて。実行計画も確認し、想定されるデータ量【件数目安】でも重くならないようインデックス利用を意識して。
+
+18. 既存クエリの高速化
+このクエリ【クエリを貼り付け】が遅い。EXPLAIN相当の分析観点でボトルネックを指摘し、インデックス追加案とクエリ書き換え案の両方を出して。データを変更せず読み取りだけで検証できる方法も添えて。
+
+19. データ品質チェックの自動化
+【テーブル名】に対して、欠損値・重複・型不整合・想定外の値を検出するチェック用クエリ（またはスクリプト）を作って。結果をCSVかMarkdown表で出力できるようにして。
+
+20. ダッシュボード用の集計基盤
+【指標名、例: 日次売上・新規登録数】を【BI/ダッシュボードツール名】に流し込むための集計ビュー・バッチを設計して。粒度（日次/週次）と保持期間の選択肢を先に提示して。
+
+21. データ分析結果の要約
+このクエリ結果【CSVやテーブルを貼り付け、または対象ファイルパス】から、傾向・異常値・示唆を3〜5点に要約して。数値の裏付けとなる計算過程も併記して、憶測は含めないで。
+
+【インフラ・DevOps】
+
+22. CI/CDパイプラインの構築
+【GitHub Actions等CIツール名】で、【テスト/ビルド/デプロイ先】までの一連のパイプラインを作って。mainブランチへのマージ時のみ本番デプロイし、それ以外はテストとlintだけ走る構成にして。
+
+23. Dockerfile最適化
+【対象のDockerfile】をマルチステージビルド化してイメージサイズを削減して。ビルドキャッシュが効きやすい命令順にし、本番イメージに開発用依存関係が混ざらないようにして。
+
+24. 監視・アラート設定
+【対象サービス名】で【CPU/メモリ/エラー率等】が閾値を超えたときに【Slack等通知先】へ通知が飛ぶ設定を作って。誤検知を減らすため、しきい値と継続時間の妥当な初期値も提案して。
+
+25. IaCコード作成
+【クラウド名（AWS/GCP等）】上に【必要なリソース、例: VPC・RDS・ECS】を【Terraform等】で構築するコードを書いて。既存の命名規則・タグ付けルールがあれば合わせ、破壊的変更が起きうる箇所は事前に警告して。
+
+26. 障害対応手順の整備
+【障害の種類、例: DB接続エラー多発時】の一次対応手順（確認コマンド・切り分けフロー・エスカレーション基準）をドキュメント化して。実際に叩けるコマンド例つきで。
+
+【QA・テスト】
+
+27. テストケース設計
+【機能名】について、正常系・異常系・境界値を網羅したテストケース一覧を表形式（前提条件・入力・期待結果）で作って。実装コードは書かず、まずケース一覧のレビューをさせて。
+
+28. 単体テストの追加
+【対象ファイルパス】に対する単体テストがない。主要な分岐・エッジケースを優先してテストを追加し、既存のテストフレームワーク（【フレームワーク名】）の書き方・命名規則に合わせて。
+
+29. E2Eテストシナリオ作成
+【ユーザーフロー名】のE2Eテストを【Playwright/Cypress等】で書いて。セレクタは可能な限りrole/testidベースにし、外部APIやメール送信などはモックする方針で。
+
+30. バグ再現手順の整理
+このバグ報告【報告内容を貼り付け】から、再現手順を番号付きで整理し直して。再現に必要な前提条件（環境・データ状態）が不明な点は質問リストとして分けて出して。
+
+31. リグレッションテスト計画
+【今回の変更内容の概要】をリリースする前に、影響を受けうる既存機能を洗い出し、優先度順（高/中/低）のリグレッションテスト観点リストを作って。
+
+【セキュリティ】
+
+32. 依存パッケージの脆弱性チェック
+このプロジェクトの依存関係【package.json等のパス】に既知の脆弱性がないか確認し、深刻度が高いものから対応方針（バージョン更新/代替パッケージ/回避策）を提示して。破壊的変更の有無も明記して。
+
+33. 入力値サニタイズの監査
+【対象エンドポイント/フォーム】で、SQLインジェクション・XSS・パストラバーサルの観点から入力値の扱いを監査して。危険な箇所を指摘し、修正案（バリデーション/エスケープ/パラメータ化）を出して。
+
+34. 認可漏れの確認
+【対象API群】で、ログインユーザーが他人のリソースにアクセスできてしまう認可漏れ（IDOR）がないか確認して。所有者チェックが抜けている箇所を一覧化し、修正パッチを作って。
+
+35. シークレット管理の見直し
+リポジトリ内【対象範囲】にAPIキー・パスワード等のハードコードがないか検索して。見つかった場合は環境変数化する手順と、既に公開してしまった場合のローテーション手順も併せて教えて。
+
+36. セキュリティヘッダーの設定
+【フレームワーク/サーバー名】に、CSP・HSTS・X-Frame-Options等の基本的なセキュリティヘッダーを設定して。既存の埋め込みコンテンツ（【iframe/外部スクリプト等があれば】）を壊さない範囲で。
+
+【デザイナー・UI】
+
+37. デザインのコード化
+このFigma/画像【リンクまたはファイルパス】のデザインを、既存の【コンポーネントライブラリ名】に合わせて実装して。余白・フォントサイズ・色は指定値通りに再現し、レスポンシブ対応も含めて。
+
+38. デザイントークンの整備
+現状バラバラな色・余白・フォントサイズの指定を、【CSS変数/Tailwind config等】でデザイントークンとして一元管理する形にリファクタして。既存の見た目は変えずに置き換えて。
+
+39. マイクロインタラクション追加
+【対象要素、例: ボタン/カード】に、ホバー・クリック時の【トランジション種類、例: 軽いスケール・フェード】を追加して。過度なアニメーションにならないよう継続時間は200ms前後に抑えて。
+
+40. ダークモード対応
+【対象範囲】にダークモードを追加して。既存の色指定をCSS変数化した上で切り替えられるようにし、コントラスト比がAA基準を下回らないか確認して。
+
+【プロダクトマネージャー】
+
+41. 仕様書からタスク分解
+この仕様書【仕様書の内容またはファイルパス】を、実装可能な単位のタスクリストに分解して。各タスクに想定工数（S/M/L）と依存関係を付け、フロント/バック/インフラで担当を分けて整理して。
+
+42. 要件のあいまいさ検出
+この要件定義【内容またはファイルパス】を読んで、実装時に解釈が割れそうなあいまいな箇所・抜けている非機能要件（性能・エラー時挙動等）を質問リストとして出して。実装はまだしないで。
+
+43. リリースノート作成
+この期間のコミットログ・PR一覧【git logの範囲やPR番号群】から、ユーザー向けのリリースノートを作って。内部的なリファクタと機能追加・不具合修正を分けて、専門用語を避けた表現にして。
+
+44. 技術的負債の棚卸し
+このリポジトリ【対象範囲】から、明らかな技術的負債（TODO・古い依存・重複コード・テスト不足箇所）を洗い出して、影響度と対応コストの目安つきで一覧化して。今は直さず一覧だけ出して。
+
+【テクニカルライター・ドキュメント】
+
+45. APIドキュメント生成
+【対象APIのコードまたはルーティング定義】から、エンドポイント・パラメータ・レスポンス例つきのAPIドキュメントを生成して。認証が必要なものはその旨を明記して。
+
+46. READMEの改善
+現状のREADME【ファイルパス】を、初めてこのリポジトリを見る人が迷わないように構成し直して。前提条件・セットアップ・使い方・トラブルシューティングの順に整理し、実際に存在するコマンドだけを載せて。
+
+47. コードコメントの補完
+【対象ファイルパス】の複雑なロジック部分に、なぜそう書いているか（背景・制約）が分かるコメントを追加して。自明な処理には書かず、読み手が誤読しやすい箇所だけに絞って。
+
+【マーケター・非エンジニア】
+
+48. LPのコピー改善
+【対象ランディングページのファイルパス】のコピーを、【ターゲット層】に刺さるように改善して。誇張表現は避け、ベネフィットを具体的な数字や場面で示す方向で3案出して。コードの構造は変えずテキストだけ触って。
+
+49. フォーム離脱率改善の仮説出し
+【対象フォームのファイルパス】を見て、ユーザーが離脱しそうな項目・分かりにくい文言を指摘して。改善案を優先度順に3つ出し、実装が簡単なものから1つ試しに直して。
+
+【学習者・初心者】
+
+50. エラーメッセージの意味を教えてもらう
+このエラーメッセージ【エラー文をそのまま貼り付け】が出て困っている。何が原因で起きているのか、専門用語を避けて日本語で説明して。直し方は答えを一気に出さず、まずヒントを1段階だけ教えて。
+
+【コードレビュー・リファクタリング担当】
+
+（学習者向けを50番までに収めるため、以下は追加テンプレとして活用してください）</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p2', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p2','cursor-prompts-50.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section id="kit3">
+    <h2><span class="badge">4</span> フォルダ構造テンプレート</h2>
+    <p>AIが迷わない標準プロジェクト構成の雛形。`.cursor/rules` や `.cursorignore`、`AGENTS.md` のスターター例つき。</p>
+    <ul class="pts"><li>まずは `.cursor/rules/project.mdc` を置くだけでも効果あり</li><li>Cursorを再読込すると設定が反映される</li></ul>
+    <pre class="prompt" id="p3">Cursor用フォルダ構造テンプレート
+
+
+【はじめに】
+
+AIエージェントは、フォルダの中身を隅々まで読んでいるわけではありません。実際に見ているのは「開いたファイル」「渡された指示」「置かれているルールファイル」だけです。つまりAIの精度は、こちらが用意した文脈の量と質にそのまま比例します。
+
+プロジェクトが散らかっていると、AIは「このルールはどこまで適用すべきか」「この設計はどのファイルを見ればわかるのか」を毎回推測することになり、指示がブレたり、同じミスを繰り返したりします。逆に、置き場所が決まっていて、AIへの入口となるファイルが一つあるだけで、迷う工程がなくなり、出力が安定します。
+
+このテンプレートは、Cursorで開発する際に「そのまま真似すれば迷わない」フォルダ構成と、すぐ使えるスターターファイルをまとめたものです。
+
+
+【推奨ディレクトリツリー】
+
+project-root/
+  .cursor/
+    rules/
+      project.mdc          … プロジェクト全体の規約（コード規約・禁止事項・言語設定など）
+      frontend.mdc          … フロントエンド固有の規約（任意。領域が分かれる場合に追加）
+      backend.mdc            … バックエンド固有の規約（任意）
+  .cursorignore             … AIに読ませたくないファイル・フォルダの除外リスト
+  .cursorindexingignore      … インデックス対象からだけ外したいファイルの除外リスト（任意）
+  AGENTS.md                 … AIエージェントへの入口。プロジェクトの目的・構成・進め方をまとめる
+  README.md                 … 人間向けの概要（セットアップ手順・使い方）
+  docs/
+    architecture.md          … システム構成・技術選定の理由
+    decisions/               … 決定事項の記録（ADR形式などの小さいメモの集まり）
+    api.md                   … API仕様・エンドポイント一覧（該当する場合）
+  src/
+    (アプリ本体のソースコード)
+  tests/
+    (テストコード。ユニット・結合・E2Eなど種類ごとに分けてもよい)
+  scripts/
+    (ビルド・デプロイ・データ処理などの補助スクリプト)
+  .env.example              … 環境変数のひな形（実値は書かない）
+  package.json / pyproject.toml など … 依存関係の定義ファイル
+
+
+【各要素の説明】
+
+.cursor/rules/*.mdc
+プロジェクト固有の規約をAIに常時読み込ませるためのファイル群です。コード規約・命名規則・禁止事項・言語設定などをここに書いておくと、チャットのたびに同じ指示を繰り返す必要がなくなります。ファイルを分割できるので、フロントエンド用・バックエンド用など領域ごとに整理すると、AIが該当箇所だけを参照しやすくなります。
+
+AGENTS.md（またはREADME.md）
+AIエージェントが最初に読む「入口ファイル」です。プロジェクトの目的、全体構成、開発の進め方、注意点をここにまとめておくと、AIが毎回ゼロから状況を推測せずに済みます。人間向けの説明はREADME.mdに、AI向けの実務的な指示はAGENTS.mdに分けて書く形が扱いやすくなります。
+
+docs/
+設計判断や仕様をまとめる場所です。コードだけを読んでも「なぜこの実装にしたか」は分かりません。AIに変更を頼むときも、docsを読ませることで既存の設計方針に沿った提案をしやすくなります。
+
+.cursorignore
+node_modulesやビルド成果物、秘密情報を含むファイルなど、AIに読ませる必要がない（あるいは読ませてはいけない）ものを除外するリストです。ここを整備しておくと、AIが無関係な大量のファイルに気を取られず、関係あるコードに集中できます。
+
+src / tests / scripts
+役割ごとにディレクトリを分けることで、AIが「今回の指示はどの階層の話か」を素早く判断できます。テストの置き場所が決まっていれば、コード修正のたびにテスト方針を説明し直す必要もなくなります。
+
+
+【すぐ使えるスターターファイル】
+
+
+■ .cursor/rules/project.mdc の記入例
+
+---
+description: プロジェクト全体の基本規約
+alwaysApply: true
+---
+
+# プロジェクト規約
+
+## 言語・コミュニケーション
+- コード内のコメント・変数名は英語を基本とする
+- チャットでの応答・説明は日本語で行う
+
+## コード規約
+- インデントはスペース2つ
+- 関数は単一責任を意識し、1関数あたり50行を目安に収める
+- 新しい外部ライブラリを追加する前に、既存の依存関係で代替できないか検討する
+- マジックナンバーは定数化し、意味のある名前を付ける
+
+## テスト方針
+- 新規関数・新規APIエンドポイントには対応するテストを追加する
+- 既存テストを削除・スキップする場合は理由をコメントで残す
+- テストが通らない状態でコミットしない
+
+## 禁止事項
+- .envファイルや認証情報を含むファイルを読み書き・コミットしない
+- 既存ファイルがあるのに新しいファイルを作らない（同名・類似目的のファイルは統合する）
+- 破壊的な操作（削除・force push・本番環境への直接変更）は事前に確認を取ってから行う
+
+## 変更時のふるまい
+- 指示された範囲だけを変更し、関係のない箇所は触らない
+- 大きな変更を行う前に、変更内容の概要を説明してから着手する
+- 変更が終わったら、変更点の要約を提示する
+
+
+■ .cursorignore の記入例
+
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+.DS_Store
+
+
+■ AGENTS.md（またはREADME.md）にAI向けに書くべき項目の雛形
+
+# プロジェクト名
+
+## これは何か
+（プロジェクトの目的を2〜3行で）
+
+## 全体構成
+（主要ディレクトリと役割の一覧。上記のディレクトリツリーを簡略化して転記）
+
+## 開発の進め方
+- ローカル起動方法
+- テストの実行方法
+- 変更を提案する前に確認してほしいこと（設計方針・既存パターンなど）
+
+## 技術的な制約・前提
+- 使用しているフレームワーク・バージョン
+- 避けるべき実装パターン（過去に問題が起きたもの）
+
+## 連絡・確認が必要な操作
+- 本番環境に影響する変更
+- 課金が発生する外部サービスの呼び出し
+- 認証情報・秘密情報に関わる変更
+
+
+【導入手順】
+
+1. プロジェクトのルートに、上記のディレクトリツリーの空フォルダ（.cursor/rules、docs、src、tests など）を作成する
+
+2. .cursor/rules/project.mdc に、上のスターター例を貼り付けて自分のプロジェクトに合わせて書き換える（言語・テスト方針・禁止事項は特に自分の状況に合わせる）
+
+3. .cursorignore を作成し、node_modulesやビルド成果物、秘密情報を含むファイルを列挙する
+
+4. AGENTS.md（またはREADME.md）に、雛形の項目を埋めて保存する
+
+5. Cursorを再読込（またはプロジェクトを開き直す）し、新しいルールとignore設定が反映されているか、AIに簡単な質問をして確認する</pre>
+    <div class="btns">
+      <button class="btn" onclick="copyPrompt('p3', this)">📋 コピー</button>
+      <button class="btn ghost" onclick="downloadText('p3','cursor-folder-structure.md', this)">⬇ ダウンロード（.md）</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>受け取り方・使い方</h2>
+    <ol class="recv">
+      <li>まず「Cursor招待コード」からCursorに登録し、Ultraの $400 枠を確認する</li>
+      <li>「フォルダ構造テンプレート」で土台を作る（AIが迷わない構成）</li>
+      <li>「職種別プロンプト50選」から自分の役割のものを貼る／「Skills集30選」で日常のルールを固める</li>
+      <li>基本はComposer 2.5、難しいところだけOpus 4.8に切り替える</li>
+    </ol>
+    <div class="note" style="margin-top:16px;"><b>ヒント：</b> 各キットはコピーでもダウンロードでも受け取れます。うまくコピーできない環境では「⬇ ダウンロード」を使ってください。AIの出力は必ず自分で確認してから確定しましょう。</div>
+  </section>
+
+  <div class="foot">🎁 このキットは自由に使ってください。<br>Fableが終わっても、開発は止まらない。</div>
+</div>
+<script>
+function copyTextWithFallback(text){
+  function fallback(){
+    try {
+      const ta=document.createElement('textarea');
+      ta.value=text; document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand('copy'); ta.remove(); return ok;
+    } catch(e){ return false; }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(()=>true).catch(fallback);
+  }
+  return Promise.resolve(fallback());
+}
+function showCopyResult(btn, ok){
+  const orig=btn.textContent;
+  btn.textContent = ok ? '✔ コピーしました！' : '✖ コピーできません。⬇ ダウンロードをご利用ください';
+  setTimeout(()=>{ btn.textContent=orig; }, ok?1800:3500);
+}
+async function copyPrompt(id, btn){
+  const ok=await copyTextWithFallback(document.getElementById(id).textContent);
+  showCopyResult(btn, ok);
+}
+function downloadText(id, filename, btn){
+  try {
+    const text=document.getElementById(id).textContent;
+    const blob=new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  } catch(e){
+    if(btn){ const orig=btn.textContent; btn.textContent='✖ 保存できません。上のコピーをご利用ください'; setTimeout(()=>{ btn.textContent=orig; }, 3500); }
+  }
+}
+</script>
+</body>
+</html>
